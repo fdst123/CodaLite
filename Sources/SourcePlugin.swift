@@ -65,7 +65,7 @@ actor SourceAggregator {
         await withTaskGroup(of: [Track].self) { group in
             for config in activeConfigs {
                 group.addTask {
-                    for plugin in plugins {
+                    for plugin in self.plugins {
                         if let tracks = try? await plugin.search(query: trimmed, config: config), !tracks.isEmpty {
                             return tracks
                         }
