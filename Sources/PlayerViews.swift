@@ -243,8 +243,8 @@ struct FullPlayerView: View {
         guard sec.isFinite && sec > 0 else { return "00:00" }
         let total = Int(sec)
         return String(format: "%02d:%02d", total / 60, total % 60)
-    }
-}
+    
+
 
 struct ImportJSONSheet: View {
     @EnvironmentObject private var player: PlayerManager
