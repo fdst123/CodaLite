@@ -2,30 +2,14 @@ import Foundation
 
 struct Track: Identifiable, Codable, Equatable {
     let id: String
-    var title: String
-    var artist: String
-    var album: String
-    var duration: TimeInterval
-    var audioURL: String
-    var coverURL: String?
-    var lrcText: String?
-    var sourceName: String
-}
-
-struct PlaylistImport: Codable {
-    var name: String?
-    var tracks: [TrackImport]
-}
-
-struct TrackImport: Codable {
-    var title: String
-    var artist: String?
-    var album: String?
-    var duration: TimeInterval?
-    var audioURL: String
-    var coverURL: String?
-    var lrcText: String?
-    var sourceName: String?
+    let title: String
+    let artist: String
+    let album: String
+    let duration: TimeInterval
+    let audioURL: String
+    let coverURL: String?
+    let lrcText: String?
+    let sourceName: String
 }
 
 struct LyricLine: Identifiable, Equatable {
@@ -39,4 +23,20 @@ struct SourceConfig: Identifiable, Codable, Equatable {
     var name: String
     var endpoint: String
     var enabled: Bool
+}
+
+struct TrackImport: Codable {
+    let title: String
+    let artist: String?
+    let album: String?
+    let duration: TimeInterval?
+    let audioURL: String
+    let coverURL: String?
+    let lrcText: String?
+    let sourceName: String?
+}
+
+struct PlaylistImport: Codable {
+    let name: String?
+    let tracks: [TrackImport]
 }
