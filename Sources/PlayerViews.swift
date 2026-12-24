@@ -170,7 +170,18 @@ struct FullPlayerView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 6)
             }
-            .onChange(of: player.activeLyricIndex) { _, newIdx in
+            if #available(iOS 17.0, *) {
+    scrollViewContent // 你的 ScrollView 内部内容
+        .onChange(of: player.activeLyricIndex) { _, newIdx in
+            // 原有滚动逻辑
+        }
+} else {
+    scrollViewContent
+        .onChange(of: player.activeLyricIndex) { newIdx in
+            // 原有滚动逻辑
+        }
+}
+
                 withAnimation(.easeInOut(duration: 0.25)) {
                     proxy.scrollTo(newIdx, anchor: .center)
                 }
